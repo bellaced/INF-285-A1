@@ -10,8 +10,12 @@
     You must also update add a background, such as a color, gradient, or image.
     Any further styling is up to you!
     */
-    --primary-color: #9a9a9a;
-    --primary-background: rgb(26, 27, 27);
+    --primary-color: 	#7e1e85;
+    --primary-background: #fec1cb;
+}
+
+body{
+    background-color:#edf9dc;
 }
 
 #header {
@@ -55,6 +59,7 @@ Any further animations are up to you! */
 button {
     border: none;
     color: var(--primary-background);
+    
 }
 
 button:hover {
@@ -81,7 +86,7 @@ button:hover {
     flex: 1;
 }
 
-.check-btn, .delete-btn {
+.check-btn, .delete-btn{
     font-size: 17px;
     cursor: pointer;
     width: 2em;
@@ -90,15 +95,43 @@ button:hover {
     margin: 0 5px;
 }
 
+
 .fa-trash, .fa-check { 
     pointer-events: none;
 }
 
 .completed {
     text-decoration: line-through;
-    opacity: 0.5;
+    /*opacity: 0.5; */
 }
 
 .remove {
     opacity: 0;
 }
+
+.todo-div.completed{
+    text-decoration: line-through;
+   /* opacity: 0.6; */
+    animation: completeAnimation 0.3s;
+}
+
+.todo-div.remove{
+    opacity: 0.2;
+    animation: deleteAnimation 2s;
+}
+
+@keyframes completeAnimation{
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+@keyframes deleteAnimation {
+  /*   0%  { transform: rotate(0deg); }
+    50%  { transform: rotate(20deg); }
+    100% { transform: rotate(0deg); }
+*/
+     0%  { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(300px); }
+}
+
