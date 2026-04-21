@@ -53,7 +53,7 @@ function checkToDos(event){
     if(item.classList.contains('delete-btn'))
     {
         // If so, add the "remove" class
-        item.parentElement.classList.add("remove");
+        item.parentElement.classList.toggle("remove");
 
         // Once the animation plays, delete the item
         item.parentElement.addEventListener('transitionend', function(){
